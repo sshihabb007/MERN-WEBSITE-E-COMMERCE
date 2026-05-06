@@ -17,7 +17,19 @@ const ProductDetail = () => {
 
     useEffect(() => {
         API.get(`/products/${id}`)
-            .then(res => { setProduct(res.data.product); setLoading(false); })
+            .then(res => { 
+                const p = res.data.product;
+                setProduct({
+                    ...p,
+                    Id: p._id,
+                    Model: p.name,
+                    Brand: p.brand,
+                    Price: p.price,
+                    Quantity: p.countInStock,
+                    Image: p.image
+                }); 
+                setLoading(false); 
+            })
             .catch(() => { setLoading(false); });
     }, [id]);
 

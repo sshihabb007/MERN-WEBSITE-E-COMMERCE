@@ -1,36 +1,42 @@
-// SmartPhoneShop Server by Shihab
 const express = require('express');
+const mongoose = require('mongoose');
 const cors = require('cors');
+const dotenv = require('dotenv');
 const path = require('path');
+const connectDB = require('./config/db');
+const productRoutes = require('./routes/productRoutes');
+const userRoutes = require('./routes/userRoutes');
+const orderRoutes = require('./routes/orderRoutes');
+const cartRoutes = require('./routes/cartRoutes');
 
-const app_shihab = express();
-const PORT_SHIHAB = 5000;
+// Load environment variables
+dotenv.config();
+
+// Connect to Database
+connectDB();
+
+const app = express();
 
 // Middleware
-app_shihab.use(cors());
-app_shihab.use(express.json());
+app.use(cors());
+app.use(express.json());
 
-// Serve product images statically
-app_shihab.use('/Image', express.static(path.join(__dirname, '../Image')));
+// Serve static images from the root Image directory
+app.use('/Image', express.static(path.join(__dirname, '../Image')));
 
 // Routes
-const authRoutes_shihab = require('./routes/auth');
-const productRoutes_shihab = require('./routes/products');
-const cartRoutes_shihab = require('./routes/cart');
-const orderRoutes_shihab = require('./routes/orders');
-const adminRoutes_shihab = require('./routes/admin');
+app.use('/api/products', productRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/orders', orderRoutes);
+app.use('/api/cart', cartRoutes);
 
-app_shihab.get('/api', (req, res) => {
-    res.json({ message: 'Online Smartphone Shop API by Shihab' });
+// Basic Route
+app.get('/', (req, res) => {
+  res.send('API is running...');
 });
 
-app_shihab.use('/api/auth', authRoutes_shihab);
-app_shihab.use('/api/products', productRoutes_shihab);
-app_shihab.use('/api/cart', cartRoutes_shihab);
-app_shihab.use('/api/orders', orderRoutes_shihab);
-app_shihab.use('/api/admin', adminRoutes_shihab);
+const PORT = process.env.PORT || 5000;
 
-// Start server
-app_shihab.listen(PORT_SHIHAB, () => {
-    console.log(`SmartPhoneShop Server by Shihab running on http://localhost:${PORT_SHIHAB}`);
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });

@@ -17,21 +17,26 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     const login = async (email, password) => {
-        const res = await API.post('/auth/login', { email, password });
-        if (res.data.success) {
+        const res = await API.post('/users/login', { email, password });
+        if (res.data.token) {
             localStorage.setItem('token', res.data.token);
-            localStorage.setItem('user', JSON.stringify(res.data.user));
-            setUser(res.data.user);
+            localStorage.setItem('user', JSON.stringify(res.data));
+            setUser(res.data);
         }
         return res.data;
     };
 
     const register = async (data) => {
-        const res = await API.post('/auth/register', data);
-        if (res.data.success) {
+        const payload = {
+            name: `${data.firstName} ${data.lastName}`,
+            email: data.email,
+            password: data.password,
+        };
+        const res = await API.post('/users/register', payload);
+        if (res.data.token) {
             localStorage.setItem('token', res.data.token);
-            localStorage.setItem('user', JSON.stringify(res.data.user));
-            setUser(res.data.user);
+            localStorage.setItem('user', JSON.stringify(res.data));
+            setUser(res.data);
         }
         return res.data;
     };
@@ -42,7 +47,7 @@ export const AuthProvider = ({ children }) => {
         setUser(null);
     };
 
-    const isAdmin = user?.Type === 'admin';
+    const isAdmin = user?.isAdmin === true;
 
     return (
         <AuthContext.Provider value={{ user, login, register, logout, loading, isAdmin }}>

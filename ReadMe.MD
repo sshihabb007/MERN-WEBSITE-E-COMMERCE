@@ -1,110 +1,64 @@
-# ReactJs - Online SmartPhone Shop
+# Online Smartphone Shop (MERN Stack Refactor)
 
-A full-stack, modern e-commerce platform built from the ground up using **React.js** and **Node.js (Express)**. It features a robust, scalable architecture with a MySQL database. Built and maintained by **Mehedi Hasan Shihab**.
+Welcome to the newly refactored **Online Smartphone Shop**! This project has been fully upgraded from a legacy MySQL/React architecture into a modern, production-ready **MERN (MongoDB, Express, React, Node.js)** full-stack application.
 
-![SmartPhoneShop Preview](client/src/assets/hero.png)
+## 🚀 Key Features
+* **Modern MERN Architecture:** Organized neatly into `client` (frontend) and `server` (backend) directories.
+* **JWT Authentication:** Secure password hashing (bcrypt) and Token-based authentication.
+* **Dynamic Product Catalog:** View smartphones, filter by brand, and use the search bar to find exactly what you're looking for.
+* **Robust Shopping Cart:** Integrated MongoDB cart system to add items, modify quantities, and instantly calculate total prices.
+* **Secure Checkout System:** Place orders using Cash on Delivery, mapped seamlessly to your user profile and order history.
+* **Automated Data Seeding:** Pre-configured scripts (`seed_new.js` and `seed_manual.js`) to instantly populate the database with the newest flagship phones like the iPhone 17 Pro Max and Samsung Galaxy S26 Ultra.
+* **Single-Command Startup:** Configured with `concurrently` to launch the entire stack with one command.
 
-## 🚀 Features
+---
 
-*   **Modern SPA Authentication:** Secure login and registration using JWT (JSON Web Tokens).
-*   **Dynamic Product Catalog:** Browse premium smartphones with dynamic search functionality and brand filters.
-*   **Shopping Cart State:** Real-time cart management utilizing React Context API.
-*   **Secure Checkout:** Smooth checkout process that saves order details to the database.
-*   **User Order History:** Users can securely view their past orders and track their delivery status.
-*   **Admin Dashboard:** Comprehensive admin panel providing visual metrics, order fulfillment toggles, and user management.
-*   **Premium UI/UX:** Responsive, dark-themed, glassmorphism design powered by Tailwind CSS v4.
+## 🔑 Test Credentials
+Use the following credentials to test out the authentication, shopping cart, and checkout flow:
 
-## 🛠️ Technology Stack
+* **Email:** `test@gmail.com`
+* **Password:** `password123`
 
-*   **Frontend:** React 18, Vite, React Router v6, Tailwind CSS v4, Axios.
-*   **Backend:** Node.js, Express.js, JSON Web Tokens (JWT).
-*   **Database:** MySQL (using `mysql2` with connection pooling).
+---
 
-## 📋 Prerequisites
+## 🛠️ Installation & Setup
 
-Before running the project locally, ensure you have the following installed:
-*   [Node.js](https://nodejs.org/) (v16+ recommended)
-*   [XAMPP](https://www.apachefriends.org/) or any other MySQL environment
-
-## ⚙️ Installation & Setup
-
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/sshihabb007/ReactJs---Online-SmartPhone-Shop.git
-    cd ReactJs---Online-SmartPhone-Shop
-    ```
-
-2.  **Database Configuration:**
-    *   Start Apache and MySQL via your XAMPP control panel.
-    *   Open phpMyAdmin (`http://localhost/phpmyadmin/`) and create a database named `project`.
-    *   Import the SQL file to ensure the tables (`user`, `brands`, `cart`, `categories`, `order`, `product`, `qnty`, `specification`) are set up correctly.
-
-3.  **Install Backend Dependencies:**
-    ```bash
-    cd server
-    npm install
-    ```
-
-4.  **Install Frontend Dependencies:**
-    ```bash
-    cd ../client
-    npm install
-    ```
-
-## 🚀 How to Run
-
-You need to run both the Node.js backend and the React Vite frontend simultaneously.
-
-**1. Start the Backend Server (Port 5000):**
-Open a terminal, navigate to the `server` folder, and run:
+**1. Install Dependencies**
+You will need to install the NPM packages for the root, the server, and the client:
 ```bash
-cd server
-node server.js
+npm install
+cd server && npm install
+cd ../client && npm install
 ```
-*You should see: "SmartPhoneShop Server by Shihab running on http://localhost:5000"*
 
-**2. Start the Frontend Server (Port 5173):**
-Open a new terminal, navigate to the `client` folder, and run:
+**2. Environment Variables**
+Inside the `server/` directory, there is an `.env` file. Make sure it contains:
+```env
+MONGO_URI=mongodb+srv://<username>:<password>@cluster0.zkig86n.mongodb.net/?appName=Cluster0
+PORT=5000
+JWT_SECRET=your_super_secret_jwt_key
+```
+
+**3. MongoDB IP Whitelisting (Crucial Step)**
+If your terminal ever shows an `SSL alert number 80` error, it means MongoDB is blocking your connection. 
+* Go to [MongoDB Atlas](https://account.mongodb.com/)
+* Click **Network Access** under Security.
+* Click **+ Add IP Address** and select **Allow Access From Anywhere**.
+
+**4. Run the Application**
+From the root directory, simply run:
 ```bash
-cd client
 npm run dev
 ```
-*Your frontend will be accessible at: `http://localhost:5173`*
+* The **React Frontend** will start on `http://localhost:5173/`
+* The **Express Backend** will start on `http://localhost:5000/`
 
-## 🔑 Admin Credentials
+---
 
-To access the admin panel (`/admin`), you can log in using the default administrative account:
-
-*   **Email:** `abc@g.com`
-*   **Password:** `88888888`
-
-## 📁 Project Structure
-
-```text
-ReactJs---Online-SmartPhone-Shop/
-│
-├── client/                 # React Frontend
-│   ├── src/
-│   │   ├── api.js          # Centralized Axios API configuration
-│   │   ├── components/     # Reusable UI components (Navbar, Footer)
-│   │   ├── context/        # Global State (AuthContext, CartContext)
-│   │   ├── pages/          # Application routes (Home, Login, Admin, etc.)
-│   │   ├── index.css       # Tailwind configuration and global styles
-│   │   └── App.jsx         # Main router setup
-│   └── vite.config.js      # Vite and Tailwind v4 configuration
-│
-├── server/                 # Express Backend
-│   ├── config/
-│   │   └── db.js           # MySQL database connection pool by Shihab
-│   ├── routes/             # API Endpoints (auth, products, summary, cart)
-│   └── server.js           # Main Express server entry point
-│
-├── Image/                  # Legacy product images (served statically by Node)
-└── README.md
+## 📦 Database Seeding
+If your database is empty or you want to reset the products, simply run the seed script:
+```bash
+cd server
+node seed_new.js
 ```
-
-## 👨‍💻 Developer
-
-Developed with ❤️ by [Mehedi Hasan Shihab](https://sshihabb007.github.io/Shihab/).
-*   **LinkedIn**: [Mehedi Hasan Shihab](https://www.linkedin.com/in/mehedi-hasan-shihab-30a445b6/)
-*   **GitHub**: [sshihabb007](https://github.com/sshihabb007)
+This will automatically inject all the high-quality product images and details into your MongoDB cluster!

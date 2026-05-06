@@ -21,7 +21,19 @@ const Home = () => {
         else if (activeBrand) url += `?brand=${encodeURIComponent(activeBrand)}`;
 
         API.get(url)
-            .then(res => { setProducts(res.data.products); setLoading(false); })
+            .then(res => { 
+                const mappedProducts = res.data.products.map(p => ({
+                    ...p,
+                    Id: p._id,
+                    Model: p.name,
+                    Brand: p.brand,
+                    Price: p.price,
+                    Quantity: p.countInStock,
+                    Image: p.image
+                }));
+                setProducts(mappedProducts); 
+                setLoading(false); 
+            })
             .catch(() => setLoading(false));
     }, [searchQuery, activeBrand]);
 
